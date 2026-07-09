@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { ThemeProvider } from './hooks/useTheme';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -88,6 +89,7 @@ function App() {
         <Footer />
 
       </div>
+      <SpeedInsights />
     </ThemeProvider>
   );
 }
