@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-display: 'Outfit', var(--font-sans);
+  
+  --color-brand-50: #f0f7ff;
+  --color-brand-100: #e0effe;
+  --color-brand-200: #b9ddfe;
+  --color-brand-300: #7cc2fd;
+  --color-brand-400: #36a4fa;
+  --color-brand-500: #0c85eb;
+  --color-brand-600: #0269c7;
+  --color-brand-700: #0353a1;
+  --color-brand-800: #074785;
+  --color-brand-900: #0c3c6f;
+  --color-brand-950: #08264a;
+  
+  --color-accent-blue: #00d2ff;
+  --color-accent-purple: #9d4edd;
+}
+
+/* Base custom resets and scroll properties */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #f8fafc; /* slate-50 */
+  color: #334155; /* slate-700 */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+body.dark {
+  background-color: #030712; /* gray-950 */
+  color: #f3f4f6; /* gray-100 */
+}
+
+/* Custom premium CSS utilities */
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-card {
+  background-color: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(31, 41, 55, 0.5);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+}
+
+.glass-nav {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .glass-nav {
+  background-color: rgba(3, 7, 18, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(31, 41, 55, 0.6);
+}
+
+.glow-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .glow-glow {
+  opacity: 0.25;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .text-gradient {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom premium hover cards with moving outline glow */
+.premium-border-card {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.premium-border-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(to bottom, rgba(226, 232, 240, 0.8), rgba(226, 232, 240, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.dark .premium-border-card::before {
+  background: linear-gradient(to bottom, rgba(75, 85, 99, 0.4), rgba(75, 85, 99, 0.1));
+}
+
+.premium-border-card:hover::before {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+/* Custom styles for live scanner pulse */
+@keyframes scanning {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.scanner-line {
+  animation: scanning 2s linear infinite;
+  background: linear-gradient(to bottom, transparent, #3b82f6, transparent);
+}
+
+.dark .scanner-line {
+  background: linear-gradient(to bottom, transparent, #06b6d4, transparent);
+}
+
+/* Custom styling for FAQ accordion transition height */
+.faq-content-transition {
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+}
